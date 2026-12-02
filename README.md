@@ -22,14 +22,14 @@ npm run check:tokens   # var(--x) that resolves to nothing; raw colours in compo
 
 | Address | What it is |
 | --- | --- |
-| `/` | **The deck.** Eight cards: the name over a rider, About, a card for each key project (Strata, TuneIt, OnSight), the toolbox billed like a cast ("Featuring"), the record (education, training, certifications), and Send Word. Each card is an anchor: `/#about`, `/#toolbox`, `/#strata`. |
+| `/` | **The deck.** Ten cards: the name over a rider, About, a card for each key project (Strata, TuneIt, OnSight, BobAI), each stamped LIVE or SOURCE ONLY, Contributed (Cartograph: the website rebuilt from scratch, pictured, and what shipped, each with its merged pull requests), the toolbox billed like a cast ("Featuring"), the record (education, training, certifications), and Send Word. Each card is an anchor: `/#about`, `/#toolbox`, `/#strata`. |
 | `/work/[project]` | **A case file** per key project: the problem, the objective, how it is built, the figures and their evidence, the workings, the trouble and the fix, the lesson, the stack. |
 | `/professional` | **The same facts as one plain page**, in the same three faces, for somebody who wants them in a minute. It prints as a CV. |
 
 The deck is moved through by scroll or trackpad (one cut per gesture), swipe,
 the arrow and page keys, Home and End, the dots, or any `#card` link. Each card
-arrives by a cut of its own — crash zoom, letterbox, iris, bars, split, blinds,
-push, slash — and its title slams on. The count is a revolver cylinder that
+arrives by a cut of its own — crash zoom, letterbox, iris, bars, split, tiles,
+rise, blinds, push, slash — and its title slams on. The count is a revolver cylinder that
 turns a chamber per cut; a click on an empty part of a card leaves a bullet
 hole; a tumbleweed crosses the opening now and then; every title kicks up dust.
 
@@ -54,6 +54,7 @@ app/
 components/cards/
   Deck.tsx              the projectionist: which card is up, every cut, the keys
   Slam.tsx              a title set a letter at a time, with its dust
+  Stamp.tsx             LIVE or SOURCE ONLY, in the ink of the card it is on
   Cylinder.tsx          the count
   Gunfire.tsx           the bullet holes
   Tumbleweed.tsx        the tumbleweed, drawn from a seeded stream
@@ -84,6 +85,12 @@ Unknown values are `null` beside a `*Status: "unresolved"` marker, so missing
 data is visible rather than invented. `lib/cards/catalog.ts` is the cards'
 reading of it: which projects are key, in what order, and which skills each
 uses. Strata is work in progress, so its case file sits on its `ongoing` entry.
+Every project carries a `liveStatus`: `"live"`, or `"offline"` when its site is
+gone, in which case nothing links to its address as live and it is stamped
+SOURCE ONLY with its code as the way in (`isLive` in the catalog). Work on
+other people's projects is in `contributions`, each with every merged pull
+request, its area, the owner's word on the main task (`focus`), and what
+shipped (`shipped`), which together hold every pull request.
 
 **The deck owns its motion.** `Deck.tsx` is the one place a card changes. Every
 piece of a wipe is a single compositor animation (on, hold, off), and the card

@@ -9,7 +9,7 @@ export type DeckCard = { id: string; label: string };
 
 /* Each card arrives by its own cut, so every card has a signature and no two
    cuts in a row are alike. By the index of the card arriving. */
-const KINDS = ["zoom", "letterbox", "iris", "bars", "split", "blinds", "push", "slash"] as const;
+const KINDS = ["zoom", "letterbox", "iris", "bars", "split", "tiles", "rise", "blinds", "push", "slash"] as const;
 type Kind = (typeof KINDS)[number];
 const EASE = "cubic-bezier(0.8, 0, 0.2, 1)";
 /* The skip link's target (SkipLink.tsx). */
@@ -27,6 +27,8 @@ const pad = (n: number) => String(n).padStart(2, "0");
  *   iris       a circle opens from the side the deck is moving toward
  *   bars       five bars slam across and carry on out the far side
  *   split      two halves meet in the middle and part
+ *   tiles      twelve tiles grow in, corner to corner, and shrink away
+ *   rise       a sheet rises from below, an ink edge ahead of it, and on up
  *   blinds     eight slats drop, one after another, and fall away
  *   slash      a diagonal band, an ink streak ahead of it, cuts across
  * Moves are where the cards themselves travel:
@@ -160,7 +162,7 @@ export function Deck({ cards }: { cards: DeckCard[] }) {
         const IN = kind === "iris" ? 620 : kind === "blinds" ? 360 : 420;
         const HOLD = 120;
         const OUT = kind === "iris" ? 300 : kind === "blinds" ? 380 : 460;
-        const STEP = kind === "bars" ? 55 : kind === "blinds" ? 38 : kind === "slash" ? 70 : 0;
+        const STEP = kind === "bars" ? 55 : kind === "blinds" ? 38 : kind === "tiles" ? 26 : kind === "slash" || kind === "rise" ? 70 : 0;
         const held: Keyframe = { transform: "none", opacity: 1 };
         const piece = () => cover.appendChild(document.createElement("i"));
         const pieces: { el: HTMLElement; from: Keyframe; to: Keyframe }[] = [];
@@ -188,6 +190,21 @@ export function Deck({ cards }: { cards: DeckCard[] }) {
           const slats = Array.from({ length: 8 }, piece);
           const order = dir > 0 ? slats : [...slats].reverse();
           for (const el of order) pieces.push({ el, from: { transform: "translateY(-101%)", opacity: 1 }, to: { transform: "translateY(101%)", opacity: 1 } });
+        } else if (kind === "tiles") {
+          /* A grid of four by three, laid in by diagonals from the corner
+             the deck is leaving: top left going forward. */
+          const tiles = Array.from({ length: 12 }, (_, k) => ({ el: piece(), at: (k % 4) + Math.floor(k / 4) }));
+          tiles.sort((a, b) => (dir > 0 ? a.at - b.at : b.at - a.at));
+          const gone = { transform: "scale(0)", opacity: 1 };
+          for (const t of tiles) pieces.push({ el: t.el, from: gone, to: gone });
+        } else if (kind === "rise") {
+          /* A sheet rises from below (going back, falls from above), its
+             leading edge inked by a sheet of the ink just ahead of it. */
+          const edge = piece();
+          edge.style.background = ink[i];
+          const from = { transform: `translateY(${dir * 101}%)`, opacity: 1 };
+          const to = { transform: `translateY(${-dir * 101}%)`, opacity: 1 };
+          pieces.push({ el: edge, from, to }, { el: piece(), from, to });
         } else {
           /* The slash: a square band, the screen's diagonal on a side,
              tilted, crossing the screen; an ink streak runs ahead of it. */

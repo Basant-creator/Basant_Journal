@@ -217,12 +217,16 @@
   scroll-margin-top: 24px;
 }
 
+/* The title, its stamp beside it, and the dates pushed to the far side. */
 .projectHead {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
   align-items: baseline;
-  gap: 4px 16px;
+  gap: 8px 16px;
+}
+
+.projectHead .when {
+  margin-left: auto;
 }
 
 .projectTitle {
@@ -307,6 +311,28 @@
   font-size: 12px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
+}
+
+/* A contribution's pull requests, every one, in two columns where they fit. */
+.pulls {
+  columns: 2 300px;
+  column-gap: clamp(20px, 4vw, 48px);
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.pulls li {
+  break-inside: avoid;
+  margin-bottom: 6px;
+}
+
+.pulls a {
+  font-family: var(--credit);
+  font-weight: 600;
+  letter-spacing: 0.06em;
 }
 
 /* ---- education, training, certifications ---------------------------------------- */

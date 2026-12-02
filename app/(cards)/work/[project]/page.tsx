@@ -5,9 +5,10 @@ import { notFound } from "next/navigation";
 import type { CSSProperties } from "react";
 import { SHOTS } from "@/components/cards/shots";
 import { Slam } from "@/components/cards/Slam";
+import { SOURCE_ONLY_NOTE, Stamp } from "@/components/cards/Stamp";
 import styles from "@/components/cards/case.module.css";
 import base from "@/components/cards/titles.module.css";
-import { CASES, NUMERALS, PROJECT_FIELD, getCase, plain, when } from "@/lib/cards/catalog";
+import { CASES, NUMERALS, PROJECT_FIELD, getCase, isLive, plain, when } from "@/lib/cards/catalog";
 import { cardRoute, workRoute } from "@/lib/routes";
 
 const order = (i: number) => ({ "--i": i }) as CSSProperties;
@@ -78,6 +79,9 @@ export default async function CaseFile({ params }: { params: Promise<{ project: 
           <Image src={SHOTS[p.id]} alt={`${p.title}, its front page`} fill priority sizes="(max-width: 899px) 92vw, 50vw" placeholder="blur" />
         </div>
         <div className={styles.heroCopy}>
+          <p className={styles.stamped}>
+            <Stamp live={isLive(p)} />
+          </p>
           <p className={styles.credit}>
             <span>{when(p)}</span>
             <span>{p.technologies.slice(0, 3).join(" · ")}</span>
@@ -87,17 +91,18 @@ export default async function CaseFile({ params }: { params: Promise<{ project: 
           </h1>
           <p className={styles.sub}>{p.subtitle}</p>
           <p className={styles.links}>
-            {p.github ? (
-              <a href={p.github} target="_blank" rel="noreferrer noopener">
-                Source ↗
-              </a>
-            ) : null}
-            {p.liveUrl ? (
-              <a href={p.liveUrl} target="_blank" rel="noreferrer noopener">
+            {isLive(p) ? (
+              <a href={p.liveUrl!} target="_blank" rel="noreferrer noopener">
                 Live site ↗
               </a>
             ) : null}
+            {p.github ? (
+              <a href={p.github} target="_blank" rel="noreferrer noopener">
+                {isLive(p) ? "Source ↗" : "Read the code ↗"}
+              </a>
+            ) : null}
           </p>
+          {isLive(p) ? null : <p className={styles.offNote}>{SOURCE_ONLY_NOTE}</p>}
         </div>
       </section>
 

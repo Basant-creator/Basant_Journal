@@ -12,6 +12,9 @@
 
 export type UnresolvedStatus = "unresolved" | "resolved";
 
+/** A project's live site: still running, or gone (source only). */
+export type LiveStatus = "live" | "offline";
+
 export interface JourneyStep {
   year: string;
   title: string;
@@ -92,6 +95,9 @@ export interface Project {
   lessons: string;
   github: string | null;
   liveUrl: string | null;
+  /** Whether the live site still runs. "offline": the code is all there is,
+      and no page links to `liveUrl` as live. */
+  liveStatus: LiveStatus;
   linksStatus: UnresolvedStatus;
   visualAssets: VisualAsset[];
   /**
@@ -158,6 +164,9 @@ export interface OngoingCaseFile {
   lessonsStatus?: UnresolvedStatus;
   github: string | null;
   liveUrl: string | null;
+  /** Whether the live site still runs. "offline": the code is all there is,
+      and no page links to `liveUrl` as live. */
+  liveStatus: LiveStatus;
   linksStatus: UnresolvedStatus;
   version?: string;
   licence?: string;
@@ -210,6 +219,44 @@ export interface CertificationEntry {
   certificateStatus: UnresolvedStatus;
 }
 
+/** A merged pull request to somebody else's project. */
+export interface ContributedPull {
+  number: number;
+  title: string;
+  /** Where in the project it landed, read from its conventional-commit scope. */
+  area: string;
+  /** ISO date it was merged. */
+  merged: string;
+  url: string;
+}
+
+/** Work contributed to another project, read from its merged pull requests. */
+export interface Contribution {
+  id: string;
+  project: string;
+  /** The project's own description of itself. */
+  summary: string;
+  role: string;
+  owner: string;
+  language: string;
+  period: string;
+  /** What the pull requests delivered, in their own terms. */
+  contributed: string;
+  /** The owner's own word on what the work was mainly for. */
+  focus: string;
+  site: string | null;
+  /** Whether the site can be visited, as for a project. */
+  siteStatus: LiveStatus;
+  /** What shipped, each with the pull requests that shipped it; together they hold every pull. */
+  shipped: { title: string; body: string; pulls: number[] }[];
+  repo: string;
+  /** Every pull request by the author, on the host. */
+  pullsUrl: string;
+  /** Pull request numbers to name first. */
+  highlights: number[];
+  pulls: ContributedPull[];
+}
+
 export interface Portfolio {
   person: Person;
   links: Links;
@@ -219,4 +266,5 @@ export interface Portfolio {
   training: TrainingEntry[];
   certifications: CertificationEntry[];
   ongoing: OngoingWork[];
+  contributions: Contribution[];
 }

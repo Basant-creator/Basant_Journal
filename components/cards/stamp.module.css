@@ -1,0 +1,39 @@
+/* A rubber stamp, in the ink of what it is stamped on: a double border and a
+   slight tilt. LIVE carries a dot, the way a light is on; SOURCE ONLY is
+   struck through by nothing and lit by nothing: plain. */
+.stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 3px 9px 2px;
+  border: 2px solid currentColor;
+  outline: 1px solid currentColor;
+  outline-offset: 2px;
+  font-family: var(--font-titles-credit), "Arial Narrow", sans-serif;
+  font-weight: 600;
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: rotate(-2deg);
+}
+
+.stamp:not([data-live]) {
+  opacity: 0.82;
+  border-style: dashed;
+}
+
+.stamp[data-live]::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+@media print {
+  .stamp {
+    transform: none;
+  }
+}

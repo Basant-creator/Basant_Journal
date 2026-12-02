@@ -13,7 +13,7 @@ import type { Portfolio } from "./types";
 export const portfolio = data as unknown as Portfolio;
 
 export const { person, links, projects, skills } = portfolio;
-export const { education, training, certifications, ongoing } = portfolio;
+export const { education, training, certifications, ongoing, contributions } = portfolio;
 
 /**
  * The groups a "works in" line draws from: what somebody writes code in.

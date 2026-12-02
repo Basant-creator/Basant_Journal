@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import styles from "@/components/cards/professional.module.css";
-import { CAST, CASES, plain, when } from "@/lib/cards/catalog";
+import { Stamp } from "@/components/cards/Stamp";
+import { CAST, CASES, CONTRIBUTED, isLive, plain, sentence, when } from "@/lib/cards/catalog";
 import { CORE_STACK_GROUPS, certifications, education, links, person, training } from "@/lib/content/portfolio";
 import { routes, workRoute } from "@/lib/routes";
 
@@ -122,6 +123,7 @@ export default function ProfessionalView() {
               <article key={p.id} id={p.id} className={styles.project}>
                 <div className={styles.projectHead}>
                   <h3 className={styles.projectTitle}>{p.title}</h3>
+                  <Stamp live={isLive(p)} />
                   <span className={styles.when}>{when(p)}</span>
                 </div>
                 <p className={styles.projectSub}>{p.subtitle}</p>
@@ -138,14 +140,14 @@ export default function ProfessionalView() {
                 <p className={styles.tech}>{p.technologies.join(" · ")}</p>
                 <p className={styles.links}>
                   <Link href={workRoute(p.id)}>Read the case file →</Link>
-                  {p.github ? (
-                    <a href={p.github} target="_blank" rel="noreferrer noopener">
-                      Source ↗
+                  {isLive(p) ? (
+                    <a href={p.liveUrl!} target="_blank" rel="noreferrer noopener">
+                      Live site ↗
                     </a>
                   ) : null}
-                  {p.liveUrl ? (
-                    <a href={p.liveUrl} target="_blank" rel="noreferrer noopener">
-                      Live ↗
+                  {p.github ? (
+                    <a href={p.github} target="_blank" rel="noreferrer noopener">
+                      {isLive(p) ? "Source ↗" : "Source (no live demo) ↗"}
                     </a>
                   ) : null}
                 </p>
@@ -153,6 +155,56 @@ export default function ProfessionalView() {
             ))}
           </div>
         </section>
+
+        {CONTRIBUTED.length ? (
+          <section className={styles.section} aria-labelledby="open-source">
+            <h2 id="open-source" className={styles.heading}>
+              Open source
+            </h2>
+            <div className={styles.projects}>
+              {CONTRIBUTED.map((c) => (
+                <article key={c.id} id={c.id} className={styles.project}>
+                  <div className={styles.projectHead}>
+                    <h3 className={styles.projectTitle}>{c.project}</h3>
+                    {c.site ? <Stamp live={c.live} /> : null}
+                    <span className={styles.when}>
+                      {c.role} · {plain(c.period)}
+                    </span>
+                  </div>
+                  <p className={styles.projectSub}>{c.focus}</p>
+                  <p className={styles.body}>{c.summary}</p>
+                  <p className={styles.body}>{c.contributed}</p>
+                  <p className={styles.tech}>
+                    {c.pulls.length} merged pull requests · {c.language} · {c.areas.map((a) => `${a.name} ${a.pulls.length}`).join(" · ")}
+                  </p>
+                  <ul className={styles.pulls}>
+                    {c.pulls.map((pull) => (
+                      <li key={pull.number}>
+                        <a href={pull.url} target="_blank" rel="noreferrer noopener">
+                          #{pull.number}
+                        </a>{" "}
+                        {sentence(pull.title)}
+                      </li>
+                    ))}
+                  </ul>
+                  <p className={styles.links}>
+                    {c.site && c.live ? (
+                      <a href={c.site} target="_blank" rel="noreferrer noopener">
+                        Site ↗
+                      </a>
+                    ) : null}
+                    <a href={c.repo} target="_blank" rel="noreferrer noopener">
+                      Repository ↗
+                    </a>
+                    <a href={c.pullsUrl} target="_blank" rel="noreferrer noopener">
+                      All my pull requests ↗
+                    </a>
+                  </p>
+                </article>
+              ))}
+            </div>
+          </section>
+        ) : null}
 
         <section className={styles.section} aria-labelledby="education">
           <h2 id="education" className={styles.heading}>

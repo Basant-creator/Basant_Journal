@@ -138,7 +138,8 @@
         ],
         "note": "Unhinged's 56 broken transitions are the engine working rather than failing — it is the one allowed to break continuity. Rise keeps every track and scores highest, which is the honest caveat on the whole table: on a pool this uniform, the engine that reorders least wins."
       },
-      "datasetRunsStatus": "unresolved"
+      "datasetRunsStatus": "unresolved",
+      "liveStatus": "live"
     },
     {
       "id": "onsight",
@@ -199,7 +200,8 @@
       "liveUrl": "https://on-sight-cu4b.vercel.app",
       "linksStatus": "resolved",
       "visualAssets": [],
-      "metricsCaption": "These describe capabilities that exist in the implementation, not measurements. Nothing here has been benchmarked, and the record says so rather than dressing a feature list as a result."
+      "metricsCaption": "These describe capabilities that exist in the implementation, not measurements. Nothing here has been benchmarked, and the record says so rather than dressing a feature list as a result.",
+      "liveStatus": "offline"
     },
     {
       "id": "bobai",
@@ -261,7 +263,8 @@
       "liveUrl": "https://bob-ai-ten.vercel.app",
       "linksStatus": "resolved",
       "visualAssets": [],
-      "metricsCaption": "These describe capabilities that exist in the implementation, not measurements. The integration tests assert that generation and deployment behave; they do not produce a number, and none is claimed."
+      "metricsCaption": "These describe capabilities that exist in the implementation, not measurements. The integration tests assert that generation and deployment behave; they do not produce a number, and none is claimed.",
+      "liveStatus": "offline"
     }
   ],
   "skills": [
@@ -695,8 +698,229 @@
             "name": "DBMS",
             "group": "Core Subjects"
           }
-        ]
+        ],
+        "liveStatus": "live"
       }
+    }
+  ],
+  "contributions": [
+    {
+      "id": "cartograph",
+      "project": "Cartograph",
+      "summary": "Local-first architectural intelligence engine. Computes a symbol-level, cross-language architecture graph from source code — with evidence, provenance and confidence on every edge.",
+      "role": "Contributor",
+      "owner": "Rexy-5097",
+      "language": "Rust",
+      "period": "Oct 2026 — Dec 2026",
+      "contributed": "The documentation site's home page and theme, an accessibility pass and a plain-language rewrite with a visualizer of the product; a browser explorer for its architecture graph, as an experiment; a walkthrough and a commercial for the launch, rendered from code; and fixes to the resolver, the parser and the matcher.",
+      "site": "https://cartograph.co.in",
+      "repo": "https://github.com/Rexy-5097/cartograph",
+      "pullsUrl": "https://github.com/Rexy-5097/cartograph/pulls?q=is%3Apr+author%3ABasant-creator",
+      "highlights": [
+        113,
+        112,
+        111,
+        103,
+        82
+      ],
+      "pulls": [
+        {
+          "number": 113,
+          "title": "plain-language home page and a visualizer of the product",
+          "area": "Documentation site",
+          "merged": "2026-12-01",
+          "url": "https://github.com/Rexy-5097/cartograph/pull/113"
+        },
+        {
+          "number": 112,
+          "title": "browser architecture explorer on real Cartograph output (proposed ADR-0024)",
+          "area": "Experiments",
+          "merged": "2026-11-25",
+          "url": "https://github.com/Rexy-5097/cartograph/pull/112"
+        },
+        {
+          "number": 111,
+          "title": "remediate verified defects T-001–T-004, T-006–T-010 with independent review",
+          "area": "Engine fixes",
+          "merged": "2026-11-25",
+          "url": "https://github.com/Rexy-5097/cartograph/pull/111"
+        },
+        {
+          "number": 110,
+          "title": "relicense Cartograph under FSL-1.1-ALv2 (needs every author's consent)",
+          "area": "Project upkeep",
+          "merged": "2026-11-19",
+          "url": "https://github.com/Rexy-5097/cartograph/pull/110"
+        },
+        {
+          "number": 109,
+          "title": "rewrite the README for people using Cartograph",
+          "area": "Project upkeep",
+          "merged": "2026-11-19",
+          "url": "https://github.com/Rexy-5097/cartograph/pull/109"
+        },
+        {
+          "number": 108,
+          "title": "a Django model without db_table gets its default table when its app states its label",
+          "area": "Engine fixes",
+          "merged": "2026-11-18",
+          "url": "https://github.com/Rexy-5097/cartograph/pull/108"
+        },
+        {
+          "number": 107,
+          "title": "a request through axios is observed whatever the import is called",
+          "area": "Engine fixes",
+          "merged": "2026-11-18",
+          "url": "https://github.com/Rexy-5097/cartograph/pull/107"
+        },
+        {
+          "number": 106,
+          "title": "rank candidates by path specificity before method evidence (re-land #102)",
+          "area": "Engine fixes",
+          "merged": "2026-11-17",
+          "url": "https://github.com/Rexy-5097/cartograph/pull/106"
+        },
+        {
+          "number": 105,
+          "title": "move the macOS jobs off the retired macos-14 and macos-13 runners",
+          "area": "Project upkeep",
+          "merged": "2026-11-17",
+          "url": "https://github.com/Rexy-5097/cartograph/pull/105"
+        },
+        {
+          "number": 104,
+          "title": "the film's ideas as moving graphics across the site",
+          "area": "Documentation site",
+          "merged": "2026-11-17",
+          "url": "https://github.com/Rexy-5097/cartograph/pull/104"
+        },
+        {
+          "number": 103,
+          "title": "a walkthrough and a commercial for the launch, rendered from code",
+          "area": "Launch films",
+          "merged": "2026-11-17",
+          "url": "https://github.com/Rexy-5097/cartograph/pull/103"
+        },
+        {
+          "number": 94,
+          "title": "the landing page's motion for a fraction of the work",
+          "area": "Documentation site",
+          "merged": "2026-10-28",
+          "url": "https://github.com/Rexy-5097/cartograph/pull/94"
+        },
+        {
+          "number": 93,
+          "title": "Cartograph's own mark, and a loading screen that hands it to the header",
+          "area": "Documentation site",
+          "merged": "2026-10-28",
+          "url": "https://github.com/Rexy-5097/cartograph/pull/93"
+        },
+        {
+          "number": 92,
+          "title": "the globe's glyphs no longer run across the orbit's labels",
+          "area": "Documentation site",
+          "merged": "2026-10-28",
+          "url": "https://github.com/Rexy-5097/cartograph/pull/92"
+        },
+        {
+          "number": 91,
+          "title": "the dot fields keep moving at rest — a radar sweep, a sonar pulse, a surveying crosshair",
+          "area": "Documentation site",
+          "merged": "2026-10-28",
+          "url": "https://github.com/Rexy-5097/cartograph/pull/91"
+        },
+        {
+          "number": 89,
+          "title": "the orbit's labels hold still inside their pills",
+          "area": "Documentation site",
+          "merged": "2026-10-27",
+          "url": "https://github.com/Rexy-5097/cartograph/pull/89"
+        },
+        {
+          "number": 87,
+          "title": "a globe of code in the hero, the principle set large in the field, Try it in the dome",
+          "area": "Documentation site",
+          "merged": "2026-10-27",
+          "url": "https://github.com/Rexy-5097/cartograph/pull/87"
+        },
+        {
+          "number": 86,
+          "title": "read the site base from CARTOGRAPH_SITE_BASE, so cartograph.co.in can build from main",
+          "area": "Documentation site",
+          "merged": "2026-10-27",
+          "url": "https://github.com/Rexy-5097/cartograph/pull/86"
+        },
+        {
+          "number": 84,
+          "title": "the step icons build themselves; the field caption is boxed",
+          "area": "Documentation site",
+          "merged": "2026-10-27",
+          "url": "https://github.com/Rexy-5097/cartograph/pull/84"
+        },
+        {
+          "number": 83,
+          "title": "accessibility, motion and named links for the documentation site",
+          "area": "Documentation site",
+          "merged": "2026-10-27",
+          "url": "https://github.com/Rexy-5097/cartograph/pull/83"
+        },
+        {
+          "number": 82,
+          "title": "a home page and theme for the documentation site",
+          "area": "Documentation site",
+          "merged": "2026-10-27",
+          "url": "https://github.com/Rexy-5097/cartograph/pull/82"
+        }
+      ],
+      "focus": "My main task: redesigning its website from scratch, then improving it.",
+      "siteStatus": "live",
+      "shipped": [
+        {
+          "title": "The website, from scratch",
+          "body": "A new home page, theme and mark for cartograph.co.in, with its motion, a loading screen and an accessibility pass.",
+          "pulls": [
+            104,
+            94,
+            93,
+            92,
+            91,
+            89,
+            87,
+            86,
+            84,
+            83,
+            82
+          ]
+        },
+        {
+          "title": "Plain language",
+          "body": "The home page rewritten for people meeting the product, with a visualizer of what it does.",
+          "pulls": [
+            113
+          ]
+        },
+        {
+          "title": "Launch films",
+          "body": "A walkthrough and a commercial for the launch, rendered from code.",
+          "pulls": [
+            103
+          ]
+        },
+        {
+          "title": "Under the hood",
+          "body": "Fixes to the resolver, the parser and the matcher; a browser explorer for the graph; the README and CI kept current.",
+          "pulls": [
+            112,
+            111,
+            110,
+            109,
+            108,
+            107,
+            106,
+            105
+          ]
+        }
+      ]
     }
   ]
 }

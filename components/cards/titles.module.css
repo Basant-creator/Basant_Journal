@@ -288,6 +288,141 @@
   max-width: min(48vw, 760px);
 }
 
+/* A project's stamp, over its credit line: live, or source only. */
+.stamped {
+  margin: 0 0 clamp(12px, 2.4vh, 20px);
+}
+
+/* Under a source-only project's links: why there is no live one. */
+.offNote {
+  margin: 12px 0 0;
+  font-style: italic;
+  font-size: 0.9rem;
+  color: color-mix(in srgb, var(--ink) 72%, transparent);
+}
+
+/* ---- contributed: another project's site, rebuilt, and what shipped -------------- */
+.contribGrid {
+  position: relative;
+  z-index: 2;
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(28px, 4.4vw, 72px);
+  align-items: end;
+}
+
+.contribCopy .line {
+  max-width: 30ch;
+}
+
+.contribSide {
+  display: grid;
+  gap: clamp(16px, 2.6vh, 24px);
+}
+
+/* The site, framed like a project's shot, in its own colours: it is the
+   work being shown, not a picture of a product. */
+.contribShot {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  box-shadow: 0 0 0 clamp(6px, 0.7vw, 10px) var(--ink);
+}
+
+.contribShot img {
+  object-fit: cover;
+  object-position: top;
+}
+
+.tally {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px clamp(18px, 3vw, 40px);
+  margin: clamp(14px, 2.6vh, 24px) 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--credit);
+  font-size: 12px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.tally b {
+  margin-right: 8px;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(1.8rem, 3vw, 2.8rem);
+  letter-spacing: 0;
+  line-height: 1;
+  vertical-align: -0.12em;
+  color: var(--titles-mustard);
+}
+
+/* What shipped, as tickets: a numbered tab, a title, a line, and the pull
+   requests that shipped it. */
+.shipped {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.shipped li {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px 12px;
+  border: 2px solid color-mix(in srgb, var(--ink) 80%, transparent);
+}
+
+.shippedNo {
+  align-self: flex-start;
+  padding: 3px 7px 2px;
+  background: var(--ink);
+  color: var(--field);
+  font-family: var(--credit);
+  font-weight: 600;
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.shippedTitle {
+  font-family: var(--display);
+  font-size: clamp(1.15rem, 1.5vw, 1.45rem);
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.shipped p {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: color-mix(in srgb, var(--ink) 80%, transparent);
+}
+
+.shippedPulls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-top: auto;
+  padding-top: 4px;
+  font-family: var(--credit);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--ink) 70%, transparent);
+}
+
+.shippedPulls a {
+  color: var(--titles-mustard);
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+}
+
 /* ---- about ----------------------------------------------------------------------- */
 .aboutGrid,
 .creditsGrid {
@@ -704,6 +839,23 @@
   transform: scale(0);
 }
 
+.wipe[data-kind="tiles"] {
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+}
+
+.wipe[data-kind="tiles"] i {
+  margin: -1px;
+  transform: scale(0);
+}
+
+.wipe[data-kind="rise"] i {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  transform: translateY(101%);
+}
+
 .wipe[data-kind="slash"] i {
   position: absolute;
   margin: 0;
@@ -1065,7 +1217,8 @@
     max-width: none;
   }
 
-  .aboutGrid {
+  .aboutGrid,
+  .contribGrid {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -1080,6 +1233,9 @@
 }
 
 @media (max-width: 599px) {
+  .shipped {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .creditsGrid {
     grid-template-columns: minmax(0, 1fr);
   }

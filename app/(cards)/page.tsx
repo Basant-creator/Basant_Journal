@@ -10,9 +10,10 @@ import { Deck, type DeckCard } from "@/components/cards/Deck";
 import { Gunfire } from "@/components/cards/Gunfire";
 import { SHOTS } from "@/components/cards/shots";
 import { Slam } from "@/components/cards/Slam";
+import { SOURCE_ONLY_NOTE, Stamp } from "@/components/cards/Stamp";
 import { Tumbleweed } from "@/components/cards/Tumbleweed";
 import styles from "@/components/cards/titles.module.css";
-import { CAST, CASES, NUMERALS, PROJECT_FIELD, plain, when, type Field } from "@/lib/cards/catalog";
+import { CAST, CASES, CONTRIBUTED, NUMERALS, PROJECT_FIELD, isLive, plain, sentence, when, type Field } from "@/lib/cards/catalog";
 import { CARD } from "@/lib/cards/keys";
 import { routes, workRoute } from "@/lib/routes";
 
@@ -28,6 +29,7 @@ const CARDS: Card[] = [
   { id: CARD.opening, label: person.name, field: "blood" },
   { id: CARD.about, label: "About", field: "black" },
   ...CASES.map((p) => ({ id: p.id, label: p.title, field: PROJECT_FIELD[p.id] ?? "mustard" })),
+  ...(CONTRIBUTED.length ? [{ id: CARD.contributed, label: "Contributed", field: "black" as const }] : []),
   { id: CARD.toolbox, label: "Featuring", field: "cream" },
   { id: CARD.record, label: "The record", field: "night" },
   { id: CARD.contact, label: "Send word", field: "blood" },
@@ -50,7 +52,8 @@ const NO_SCRIPT = `<style>.${styles.deck}{position:static;overflow:visible}.${st
  * THE TITLE CARDS: the site.
  *
  * The portfolio as the opening titles of a sixties western: the name over a
- * rider, an about, a card for each project, the toolbox set as the cast,
+ * rider, an about, a card for each project, the open source contributed to,
+ * the toolbox set as the cast,
  * the record as the credits, and a way to send word. One card at a time,
  * a different wipe at every cut (Deck.tsx owns all of that). Each project
  * card opens onto its case file at /work/[project].
@@ -80,6 +83,11 @@ export default function TitleCards() {
           {first ? (
             <li>
               <a href={`#${first.id}`}>Work</a>
+            </li>
+          ) : null}
+          {CONTRIBUTED.length ? (
+            <li>
+              <a href={`#${CARD.contributed}`}>Contributed</a>
             </li>
           ) : null}
           <li>
@@ -172,6 +180,9 @@ export default function TitleCards() {
               <Image src={SHOTS[p.id]} alt={`${p.title}, its front page`} fill sizes="(max-width: 899px) 90vw, 46vw" placeholder="blur" />
             </div>
             <div className={`${styles.copy} ${styles.projectCopy}`}>
+              <p className={styles.stamped}>
+                <Stamp live={isLive(p)} />
+              </p>
               <p className={styles.credit}>
                 <span>{when(p)}</span>
                 <span>{p.technologies.slice(0, 3).join(" · ")}</span>
@@ -185,16 +196,87 @@ export default function TitleCards() {
                 <Link href={workRoute(p.id)} className={styles.go} data-case="">
                   Read the case file
                 </Link>
+                {isLive(p) ? (
+                  <a href={p.liveUrl!} className={styles.small} target="_blank" rel="noreferrer noopener">
+                    Live site ↗
+                  </a>
+                ) : null}
                 {p.github ? (
                   <a href={p.github} className={styles.small} target="_blank" rel="noreferrer noopener">
-                    Source ↗
+                    {isLive(p) ? "Source ↗" : "Read the code ↗"}
                   </a>
                 ) : null}
-                {p.liveUrl ? (
-                  <a href={p.liveUrl} className={styles.small} target="_blank" rel="noreferrer noopener">
-                    Live ↗
-                  </a>
+              </div>
+              {isLive(p) ? null : <p className={styles.offNote}>{SOURCE_ONLY_NOTE}</p>}
+            </div>
+          </section>
+        ))}
+
+        {/* The open source contributed to: the site rebuilt, pictured, and
+            what shipped, each with the pull requests that shipped it. */}
+        {CONTRIBUTED.map((c) => (
+          <section key={c.id} {...card(CARD.contributed)}>
+            <div className={styles.contribGrid}>
+              <div className={styles.contribCopy}>
+                {c.site ? (
+                  <p className={styles.stamped}>
+                    <Stamp live={c.live} />
+                  </p>
                 ) : null}
+                <p className={styles.credit}>
+                  <span>Contributed · Open source</span>
+                  <span>{plain(c.period)}</span>
+                </p>
+                <h2 className={styles.heading}>
+                  <Slam text={c.project} />
+                </h2>
+                <p className={styles.line}>{c.focus}</p>
+                <p className={styles.summary}>{c.summary}</p>
+                <ul className={styles.tally}>
+                  <li className={styles.rise} style={d(0)}>
+                    <b>{c.pulls.length}</b> pull requests merged
+                  </li>
+                  <li className={styles.rise} style={d(1)}>
+                    <b>{c.language}</b> project by {c.owner}
+                  </li>
+                </ul>
+                <div className={styles.actions}>
+                  {c.site && c.live ? (
+                    <a href={c.site} className={styles.go} target="_blank" rel="noreferrer noopener">
+                      Visit the site ↗
+                    </a>
+                  ) : null}
+                  <a href={c.pullsUrl} className={styles.small} target="_blank" rel="noreferrer noopener">
+                    My pull requests ↗
+                  </a>
+                  <a href={c.repo} className={styles.small} target="_blank" rel="noreferrer noopener">
+                    Repository ↗
+                  </a>
+                </div>
+              </div>
+              <div className={styles.contribSide}>
+                {SHOTS[c.id] ? (
+                  <div className={styles.contribShot}>
+                    <Image src={SHOTS[c.id]} alt={`${c.project}, the front page of its website`} fill sizes="(max-width: 899px) 90vw, 44vw" placeholder="blur" />
+                  </div>
+                ) : null}
+                <ol className={styles.shipped}>
+                  {c.delivered.map((s, k) => (
+                    <li key={s.title} className={styles.rise} style={d(2 + k)}>
+                      <span className={styles.shippedNo}>Shipped {String(k + 1).padStart(2, "0")}</span>
+                      <span className={styles.shippedTitle}>{s.title}</span>
+                      <p>{s.body}</p>
+                      <span className={styles.shippedPulls}>
+                        {s.pulls.slice(0, 3).map((pull) => (
+                          <a key={pull.number} href={pull.url} target="_blank" rel="noreferrer noopener" aria-label={`Pull request ${pull.number}: ${sentence(pull.title)}`}>
+                            #{pull.number}
+                          </a>
+                        ))}
+                        {s.pulls.length > 3 ? <span>+{s.pulls.length - 3} more</span> : null}
+                      </span>
+                    </li>
+                  ))}
+                </ol>
               </div>
             </div>
           </section>

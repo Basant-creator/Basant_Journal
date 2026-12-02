@@ -42,7 +42,11 @@ addresses redirect into the cards from `next.config.ts`.)
   JSON. `lib/cards/catalog.ts` is the cards' reading of it: the key projects in
   deal order (`KEY_CASES`), finished projects and work in progress alike as
   `CaseFile`s (Strata's lives on its `ongoing` entry as `caseFile`), and the
-  toolbox credits (`CAST`), which credit only projects on the deck.
+  toolbox credits (`CAST`), which credit only projects on the deck, and the
+  open source contributed to (`CONTRIBUTED`).
+- **Live is a status, not a URL.** A project whose site is gone keeps its
+  `liveUrl` but has `liveStatus: "offline"`; every page asks `isLive()`, never
+  `liveUrl` alone, before linking to a site. Only the owner says a site is down.
 - **The deck owns its motion.** `components/cards/Deck.tsx` is the one place a
   card changes: which card is up, every cut, the keys, the wheel, swipes, the
   address. A card that arrives gets `data-in`, which restarts its letters and

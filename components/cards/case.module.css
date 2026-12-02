@@ -135,6 +135,19 @@
   text-transform: uppercase;
 }
 
+/* The case's stamp, over its credit line: live, or source only. */
+.stamped {
+  margin: 0 0 14px;
+}
+
+/* Under a source-only case's links: why there is no live one. */
+.offNote {
+  margin: 12px 0 0;
+  font-style: italic;
+  font-size: 0.95rem;
+  opacity: 0.8;
+}
+
 .title {
   position: relative;
   width: fit-content;
@@ -455,16 +468,19 @@
     animation-delay: 300ms;
   }
 
+  .stamped,
   .credit,
   .numeral,
   .sub,
-  .links {
+  .links,
+  .offNote {
     animation: creep 900ms cubic-bezier(0.2, 0.9, 0.2, 1) both;
     animation-delay: 420ms;
   }
 
   .sub,
-  .links {
+  .links,
+  .offNote {
     animation-delay: 820ms;
   }
 
